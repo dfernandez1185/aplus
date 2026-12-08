@@ -1,12 +1,18 @@
 {
  "name": "A+ Study Bench",
  "short_name": "A+ Bench",
+ "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#0b1322",
  "theme_color": "#16325e",
  "description": "CompTIA A+ study app matched to the 12th-edition textbook.",
+ "lang": "en",
+ "categories": [
+  "education",
+  "productivity"
+ ],
  "icons": [
   {
    "src": "icon-192.png",
