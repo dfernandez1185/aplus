@@ -333,6 +333,25 @@ textarea{min-height:130px;resize:vertical;line-height:1.5}
 .fcdef{font-size:1.05rem;line-height:1.55;max-width:52ch}
 .fcbtns{justify-content:center}
 .fclist b small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+.mtwrap{display:grid;gap:12px;max-width:980px;margin:0 auto}
+.mthead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.mtbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.mtbar i{display:block;height:100%;background:var(--teal);transition:width .25s}
+.mtboard{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px;align-items:start}
+.mtcol{display:grid;gap:8px}.mtcol>h3{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mtterm,.mtdef{font:inherit;color:var(--ink);text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px;cursor:pointer;display:flex;gap:8px;align-items:flex-start;line-height:1.4;width:100%}
+.mtterm{font-weight:700;font-family:var(--f-display);min-height:44px;align-items:center}
+.mtterm .mtn{flex:none;min-width:1.6em;height:1.6em;border-radius:99px;display:inline-grid;place-items:center;font-size:.75rem;background:var(--line);color:var(--ink);font-family:inherit}
+.mtterm.on{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal);background:var(--teal-bg)}
+.mtterm.ok{border-color:var(--good);background:var(--good-bg);cursor:default}.mtterm.ok .mtn{background:var(--good);color:#fff}
+.mtterm.ok small{display:block;font-weight:400;font-family:inherit;color:var(--muted);font-size:.75rem}
+.mtdef{font-size:.92rem}.mtdef:hover:not(:disabled){border-color:var(--teal)}
+.mtdef.ok{border-color:var(--good);background:var(--good-bg);cursor:default;opacity:.75}
+.mtdef.ok b{color:var(--good);display:block;font-size:.78rem}
+.mtdef.bad{border-color:var(--bad);background:var(--bad-bg);animation:mtshake .35s}
+@keyframes mtshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.mtdef.bad{animation:none}.mtbar i{transition:none}}
+.mtmiss{display:grid;gap:6px;margin:0;padding:0;list-style:none}.mtmiss li{border-left:3px solid var(--bad);padding:4px 10px}.mtmiss b{display:block}
+@media (max-width:620px){.mtboard{gap:6px}.mtterm,.mtdef{padding:8px 8px;font-size:.84rem}.mtterm{font-size:.85rem}.mtdef{font-size:.8rem}.mtterm .mtn{display:none}}
 .toc{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:.88rem}
 .toc li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dotted var(--line)}
 .toc li.lv3{font-weight:600;padding-top:8px}
@@ -939,8 +958,10 @@ svg .xaccentt{fill:var(--teal);font-family:var(--f-body)} svg .xwarnt{fill:var(-
 
 <script>
 // App version and update history (newest first). Bump APP_VERSION and add an entry for every release.
-const APP_VERSION = "1.27 beta 2";
+const APP_VERSION = "1.27 beta 3";
 const CHANGELOG = [
+  {v:"1.27 beta 3", date:"Dec 2026", items:[
+    "New: Match game on the Flashcards page. Terms are listed on the left and their definitions, shuffled, on the right. Work down the list: the highlighted term is the one you're matching, so tap its definition (or tap another term first to switch). Right answers lock in green; a wrong tap shakes red and counts as a miss. Each round has 5, 6 or 8 terms, and the term's own name is hidden inside its definition so you can't match by spotting the word. After each round you see what you missed, and you can mark the terms you got on the first try as known. Pick a chapter and Still learning or All cards, just like flip cards. Flip cards are still there: choose Flip cards under Mode."]},
   {v:"1.27 beta 2", date:"Nov 2026", items:[
     "Sign in with Google is ready to use on every device: your Firebase project is now built into the website version, so on a new phone or computer you just open Settings → Sync across devices → Sign in with Google. No setup to paste."]},
   {v:"1.27 beta 1", date:"Nov 2026", items:[
@@ -41249,18 +41270,96 @@ VIEWS.flash = function(arg){
   const v = $("#view");
   const ch = arg ? +arg : 0;
   const known = FLASH_ALL.filter(c => S.fc[c.id]).length;
+  const mode = S.pref.fcMode === "flip" ? "flip" : "match", mtn = [5,6,8].includes(S.pref.mtN) ? S.pref.mtN : 6;
+  FC = null; MT = null;
   v.innerHTML = `<section class="hero"><span class="eyebrow">Key terms · every chapter</span><h1>Flashcards</h1>
-    <p>All ${FLASH_ALL.length} key terms from the book's Key Terms lists plus extra chapter vocabulary, with definitions written for this app. ${known} marked as known.</p></section>
+    <p>All ${FLASH_ALL.length} key terms from the book's Key Terms lists plus extra chapter vocabulary, with definitions written for this app. Match them in rounds, or flip through them one card at a time. ${known} marked as known.</p></section>
     <form class="panel setup" id="fcform">
+      <fieldset><legend>Mode</legend><div class="chips"><label class="chip"><input type="radio" name="fcmode" value="match" ${mode==="match"?"checked":""}><span>Match game</span></label><label class="chip"><input type="radio" name="fcmode" value="flip" ${mode==="flip"?"checked":""}><span>Flip cards</span></label></div></fieldset>
       <fieldset><legend>Chapter</legend><select id="fcch"><option value="0">All chapters (${FLASH_ALL.length})</option>${FLASH_CHS.map(c=>`<option value="${c}" ${c===ch?"selected":""}>${modLabel(c)}: ${esc(modTitle(c))} (${FLASH[c].length})</option>`).join("")}</select></fieldset>
       <fieldset><legend>Cards</legend><div class="chips"><label class="chip"><input type="radio" name="fcset" value="learn" checked><span>Still learning</span></label><label class="chip"><input type="radio" name="fcset" value="all"><span>All cards</span></label></div></fieldset>
-      <fieldset><legend>Show first</legend><div class="chips"><label class="chip"><input type="radio" name="fcside" value="term" checked><span>Term</span></label><label class="chip"><input type="radio" name="fcside" value="def"><span>Definition</span></label></div></fieldset>
+      <fieldset data-fcfor="match"><legend>Terms per round</legend><div class="chips">${[5,6,8].map(n=>`<label class="chip"><input type="radio" name="mtn" value="${n}" ${n===mtn?"checked":""}><span>${n}</span></label>`).join("")}</div></fieldset>
+      <fieldset data-fcfor="flip"><legend>Show first</legend><div class="chips"><label class="chip"><input type="radio" name="fcside" value="term" checked><span>Term</span></label><label class="chip"><input type="radio" name="fcside" value="def"><span>Definition</span></label></div></fieldset>
       <div class="row"><button class="btn primary" type="submit">Start studying</button><button class="btn" type="button" data-act="fclist">Browse the list</button></div>
     </form>
     <div id="fcarea"></div>`;
-  $("#fcform").addEventListener("submit", e => { e.preventDefault(); startFC(); });
-  $("#fcch").addEventListener("change", () => { if ($("#fcarea").innerHTML) startFC(); });
+  const syncMode = () => { const m = fcMode(); v.querySelectorAll("[data-fcfor]").forEach(f => f.hidden = f.dataset.fcfor !== m); };
+  syncMode();
+  v.querySelectorAll("input[name=fcmode]").forEach(r => r.addEventListener("change", () => { S.pref.fcMode = fcMode(); save(); syncMode(); if ($("#fcarea").innerHTML) fcStart(); }));
+  v.querySelectorAll("input[name=mtn]").forEach(r => r.addEventListener("change", () => { S.pref.mtN = +r.value; save(); }));
+  $("#fcform").addEventListener("submit", e => { e.preventDefault(); fcStart(); });
+  $("#fcch").addEventListener("change", () => { if ($("#fcarea").innerHTML) fcStart(); });
 };
+function fcMode(){ return ((document.querySelector("input[name=fcmode]:checked")||{}).value) === "flip" ? "flip" : "match"; }
+function fcStart(){ if (fcMode() === "match") { FC = null; startMT(); } else { MT = null; startFC(); } }
+
+// ---------- match game ----------
+let MT = null;
+function mtMask(c){
+  const names = [c.term], p = c.term.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  if (p) names.push(p[1], p[2]);
+  let d = c.def;
+  names.filter(n => n && n.trim().length >= 3).sort((a,b) => b.length - a.length).forEach(n => {
+    const re = new RegExp("(^|[^A-Za-z0-9])" + n.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[^A-Za-z0-9])", "gi");
+    d = d.replace(re, "$1____");
+  });
+  return d;
+}
+function startMT(){
+  const pool = shuffle(fcPool());
+  if (!pool.length) { $("#fcarea").innerHTML = `<div class="empty">You've marked every term in this set as known. Choose "All cards" to match them again.</div>`; return; }
+  const n = +((document.querySelector("input[name=mtn]:checked")||{}).value || 6);
+  MT = {pool, n, pos: 0, rnd: 0, rounds: Math.max(1, Math.round(pool.length / n)), stats: {ok: 0, first: 0}};
+  nextMTRound(); $("#fcarea").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function nextMTRound(){
+  const M = MT, rest = M.pool.length - M.pos;
+  let take = Math.min(M.n, rest); if (rest - take > 0 && rest - take < 3) take = rest; // fold a tiny leftover into this round
+  const seen = new Set(), cards = [];
+  M.pool.slice(M.pos, M.pos + take).forEach(c => { const k = c.term.toLowerCase(); if (!seen.has(k)) { seen.add(k); cards.push(c); } });
+  M.pos += take; M.rnd++;
+  M.cards = cards; M.defs = shuffle(cards.slice()); M.done = {}; M.miss = {}; M.wrong = null;
+  M.sel = cards[0] ? cards[0].id : null;
+  if (cards.length < 2 && M.pos < M.pool.length) return nextMTRound();
+  renderMT();
+}
+function renderMT(){
+  const M = MT, nd = Object.keys(M.done).length, total = M.cards.length, misses = Object.values(M.miss).reduce((a,b)=>a+b,0);
+  if (nd === total) return renderMTDone();
+  const byId = Object.fromEntries(M.cards.map(c => [c.id, c]));
+  $("#fcarea").innerHTML = `<div class="mtwrap">
+    <div class="mthead"><span class="eyebrow">Round ${M.rnd} of ${Math.max(M.rounds, M.rnd)}${M.cards.every(c=>c.ch===M.cards[0].ch) ? " · " + modLabel(M.cards[0].ch) : ""}</span><span class="muted">${nd} of ${total} matched · ${misses} miss${misses===1?"":"es"}</span></div>
+    <div class="mtbar" aria-hidden="true"><i style="width:${Math.round(nd/total*100)}%"></i></div>
+    <p class="muted" style="margin:0">Tap the definition that matches the highlighted term. Tap a different term to switch.</p>
+    <div class="mtboard">
+      <div class="mtcol" role="group" aria-label="Terms"><h3>Terms</h3>${M.cards.map((c,i) => `<button type="button" class="mtterm${M.done[c.id]?" ok":""}${M.sel===c.id && !M.done[c.id]?" on":""}" data-act="mtterm" data-id="${c.id}" ${M.done[c.id]?"disabled":""} aria-pressed="${M.sel===c.id}"><span class="mtn">${M.done[c.id]?"✓":i+1}</span><span>${esc(c.term)}</span></button>`).join("")}</div>
+      <div class="mtcol" role="group" aria-label="Definitions"><h3>Definitions</h3>${M.defs.map(c => M.done[c.id]
+        ? `<button type="button" class="mtdef ok" disabled><span><b>✓ ${esc(c.term)}</b>${esc(mtMask(c))}</span></button>`
+        : `<button type="button" class="mtdef${M.wrong===c.id?" bad":""}" data-act="mtdef" data-id="${c.id}"><span>${esc(mtMask(c))}</span></button>`).join("")}</div>
+    </div>
+  </div>`;
+}
+function mtPick(defId){
+  const M = MT; if (!M || !M.sel || M.done[defId]) return;
+  if (defId === M.sel) {
+    M.done[defId] = 1; M.wrong = null; M.stats.ok++; if (!M.miss[defId]) M.stats.first++;
+    const next = M.cards.find(c => !M.done[c.id]); M.sel = next ? next.id : null;
+  } else { M.miss[M.sel] = (M.miss[M.sel] || 0) + 1; M.wrong = defId; }
+  renderMT();
+  if (M.wrong === defId) setTimeout(() => { if (MT === M && M.wrong === defId) { M.wrong = null; const b = document.querySelector(`.mtdef[data-id="${defId}"]`); if (b) b.classList.remove("bad"); } }, 700);
+}
+function renderMTDone(){
+  const M = MT, missed = M.cards.filter(c => M.miss[c.id]), clean = M.cards.filter(c => !M.miss[c.id]);
+  const more = M.pos < M.pool.length, cleanNew = clean.filter(c => !S.fc[c.id]);
+  $("#fcarea").innerHTML = `<div class="mtwrap"><div class="panel" style="display:grid;gap:12px">
+    <h3 style="margin:0">Round ${M.rnd} done: ${clean.length} of ${M.cards.length} on the first try</h3>
+    ${missed.length ? `<div><p class="muted" style="margin:0 0 6px">Took more than one try:</p><ul class="mtmiss">${missed.map(c => `<li><b>${esc(c.term)}</b>${esc(c.def)}</li>`).join("")}</ul></div>` : `<p class="okmsg" style="margin:0"><b>Perfect round.</b></p>`}
+    ${more ? "" : `<p class="muted" style="margin:0">That's every term in this set: ${M.stats.first} of ${M.stats.ok} matched on the first try (${Math.round(M.stats.first / Math.max(1, M.stats.ok) * 100)}%).</p>`}
+    <div class="row">${more ? `<button class="btn primary" data-act="mtnext">Next round →</button>` : `<button class="btn primary" data-act="mtrestart">Play again</button>`}
+      ${cleanNew.length ? `<button class="btn" data-act="mtknow">Mark ${cleanNew.length} first-try term${cleanNew.length===1?"":"s"} as known</button>` : ""}
+      ${missed.length ? `<button class="btn" data-act="mtredo">Redo this round</button>` : ""}</div>
+  </div></div>`;
+}
 function fcPool(){ const ch = +$("#fcch").value; const set = (document.querySelector("input[name=fcset]:checked")||{}).value; let pool = FLASH_ALL.filter(c => !ch || c.ch===ch); if (set==="learn") pool = pool.filter(c => !S.fc[c.id]); return pool; }
 function startFC(){
   const pool = shuffle(fcPool());
@@ -41780,7 +41879,7 @@ const TOUR = [
   {t:"Study and search", d:"Search any term, port number, command or question. Results show matching study notes, acronyms, chapter review points, videos and practice questions, each with the chapter and page of your book. You can also browse every study note by chapter.", go:"study"},
   {t:"Chapter lessons", d:"Every chapter of your book explained in plain English, section by section, with page numbers and exam tips. Tap 🔊 Listen on any part, or have a whole section read to you while you follow along.", go:"lessons"},
   {t:"Chapter review", d:"One place per chapter: the key points from the chapter summary, every section of the book with its page number (tap one to open it in the lesson), plus the study notes, review questions, labs and figures for that chapter.", go:"chapters"},
-  {t:"Flashcards", d:"Key terms from each chapter as flip cards. Mark the ones you know, and the rest come back until you've learned them. Pick one chapter or study them all.", go:"flash"},
+  {t:"Flashcards", d:"Key terms from each chapter. Play the match game (terms on the left, definitions on the right) or flip through cards one at a time. Mark the ones you know, and the rest come back until you've learned them. Pick one chapter or study them all.", go:"flash"},
   {t:"Chipsets and CPUs, and the Platform Matcher", d:"A guide to Intel and AMD processor families, chipsets and sockets from oldest to newest, with what works with what. The Platform Matcher quizzes you on matching processors, sockets and chipsets.", go:"platforms"},
   {t:"Networking cheat sheet", d:"Ports and protocols, private IP ranges, binary conversion and subnetting step by step. It also has a subnet calculator, port and subnet drills, and an IPv6 shortening tool.", go:"netsheet"},
   {t:"Practice", d:"Build a practice set by exam, domain, chapter, question type and focus, such as questions you missed or haven't tried. After each answer you see the explanation and where to read more in your book.", go:"practice"},
@@ -42508,7 +42607,13 @@ document.addEventListener("click", e => {
     case "fcagain": { const c = FC.cards[FC.i]; delete S.fc[c.id]; save(); FC.cards.push(c); FC.i++; FC.flipped = false; return renderFC(); }
     case "fcprev": if (FC.i>0) { FC.i--; FC.flipped = false; } return renderFC();
     case "fcrestart": return startFC();
-    case "fclist": $("#fcarea").innerHTML = fcListHTML(); return;
+    case "fclist": FC = null; MT = null; $("#fcarea").innerHTML = fcListHTML(); return;
+    case "mtterm": if (MT && !MT.done[b.dataset.id]) { MT.sel = b.dataset.id; MT.wrong = null; renderMT(); } return;
+    case "mtdef": return mtPick(b.dataset.id);
+    case "mtnext": nextMTRound(); $("#fcarea").scrollIntoView({behavior:"smooth", block:"start"}); return;
+    case "mtrestart": return startMT();
+    case "mtredo": { const M = MT; M.defs = shuffle(M.cards.slice()); M.done = {}; M.miss = {}; M.wrong = null; M.sel = M.cards[0].id; return renderMT(); }
+    case "mtknow": { const M = MT; M.cards.filter(c => !M.miss[c.id]).forEach(c => S.fc[c.id] = 1); save(); b.outerHTML = `<span class="tag teal">Marked as known</span>`; return; }
     case "practicereview": closeModal(); return startQuick(shuffle(REVQ.filter(q => !b.dataset.ch || q.ch === +b.dataset.ch)).map(q=>q.id), "Chapter review");
     case "close": return closeModal();
     case "practicetopic": closeModal(); return startQuick(shuffle(QS.filter(q=>q.t===b.dataset.id)).map(q=>q.id), "Topic");

@@ -1,5 +1,5 @@
 // A+ Study Bench service worker: offline app shell, offline photos, update and daily-study notifications.
-const VERSION = "aplus-v65";
+const VERSION = "aplus-v66";
 const APP_VER = "1.27 beta 2";
 const SHELL = "aplus-shell-" + VERSION;
 const PHOTOS = "aplus-photos-v1";
