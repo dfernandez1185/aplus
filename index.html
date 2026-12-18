@@ -921,6 +921,23 @@ svg .xaccentt{fill:var(--teal);font-family:var(--f-body)} svg .xwarnt{fill:var(-
 .plcount{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:10px 14px;border-radius:8px;background:var(--sunk)}.plcount b{font-family:var(--f-display);font-size:1.1rem}.plcount .mono{font-size:.8rem;color:var(--muted)}
 .plcount.soon{background:var(--amber-bg)}.plcount.soon b{color:var(--amber)}.plcount.today{background:var(--good-bg)}.plcount.today b{color:var(--good)}
 .plsteps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.plci{display:grid;gap:10px;padding:14px;border-radius:10px;background:var(--sunk);border:1px solid var(--line)}.plci h3{margin:0}
+.plci form{display:grid;gap:12px}.plci label>span,.plci legend{font-weight:700;font-size:.9rem}
+.plci fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+.plweak{display:grid;gap:6px}.plweak label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.plweak label input{margin-top:3px;flex:none}.plweak small{display:block;color:var(--muted);font-size:.8rem}
+.plweak .sug{font-size:.72rem;font-weight:700;color:var(--amber);background:var(--amber-bg);border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.plci textarea{width:100%;min-height:64px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-sizing:border-box}
+.plci input[type=number],.plci input[type=date],.plci select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.plci .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.plci .two label{display:grid;gap:4px}
+.plsug{display:grid;gap:6px}.plsug:empty{display:none}.plsug .hd{font-size:.82rem;font-weight:700;color:var(--muted);margin:2px 0 0}
+.plsug .tag{font-size:.72rem;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap;color:var(--teal);background:var(--teal-bg)}
+.plci details summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--muted)}.plci details[open] summary{margin-bottom:6px}
+.pltips{padding:10px 12px;border-radius:8px;background:var(--teal-bg);border-left:3px solid var(--teal);font-size:.92rem}.pltips:empty{display:none}
+.plrev{display:grid;gap:6px;padding:10px 14px;border-radius:8px;background:var(--amber-bg)}.plrev b{color:var(--amber)}.plrev q{font-style:italic;color:var(--ink)}
+.plpass{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}.plpass .row{gap:6px}
+.plchip{font:inherit;font-size:.82rem;font-weight:700;border:1px solid var(--good);color:var(--good);background:var(--good-bg);border-radius:99px;padding:3px 10px}
+button.plchip{cursor:pointer}button.plchip:hover{filter:brightness(1.05);text-decoration:underline}
 .plsteps li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:stretch;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .plchk{display:grid;place-items:center;cursor:pointer}.plchk input{width:20px;height:20px;accent-color:var(--good)}
 .plgo{display:grid;gap:2px;text-align:left;border:0;background:none;padding:10px 12px 10px 2px;cursor:pointer;font:inherit;color:var(--ink);min-width:0}
@@ -958,8 +975,15 @@ svg .xaccentt{fill:var(--teal);font-family:var(--f-body)} svg .xwarnt{fill:var(-
 
 <script>
 // App version and update history (newest first). Bump APP_VERSION and add an entry for every release.
-const APP_VERSION = "1.27 beta 3";
+const APP_VERSION = "1.27 beta 5";
 const CHANGELOG = [
+  {v:"1.27 beta 5", date:"Dec 2026", items:[
+    "After-test check-in: just say what you need to work on. Type it, or tap 🎤 and say it in your own words (for example, \u201cI kept mixing up the audio jack colors and I didn't get the projector questions\u201d). As you type, the app matches your words to the chapter's topics and lesson sections and lists what to review, already ticked; untick anything that doesn't fit. The topic checkboxes are still right below, so you can tick, type, or both. With the AI tutor available, tap \u2728 Ask the tutor to sort this out to have it pick the topics and give you a few tips. Your note, the matches and the tips go into your review plan, with links to the lesson sections and a quiz built from those topics."]},
+  {v:"1.27 beta 4", date:"Dec 2026", items:[
+    "My class plan now moves on with you. After your test date, the plan asks how the test went: I passed, I didn't pass or I'm retaking it, or the test was moved. When you pass, the plan switches to the next chapter and starts with its first lesson. It no longer sends you back to the start of the chapter you just finished.",
+    "Tell the app what you struggled with. When you check in after a test, tick the topics that gave you trouble (topics where you've missed several practice questions are marked Suggested) and add a note in your own words. Then choose: review those topics first (each one links to the lesson section that teaches it, plus a quiz built from those topics, with the questions you missed first), or go straight to the next chapter.",
+    "Chapters passed: a row of check marks under Today's plan shows each chapter you've passed, with your score if you entered one. Tap a chapter you struggled with to quiz yourself on those topics again any time.",
+    "The review queue in Today's plan now covers only the chapter you're on, with a daily limit (20 by default; change it to 10 or 30 under Change). Earlier chapters no longer pile up in your daily tasks. Their questions are still saved, and you can practice them any time with Drill my missed questions or Practice."]},
   {v:"1.27 beta 3", date:"Dec 2026", items:[
     "New: Match game on the Flashcards page. Terms are listed on the left and their definitions, shuffled, on the right. Work down the list: the highlighted term is the one you're matching, so tap its definition (or tap another term first to switch). Right answers lock in green; a wrong tap shakes red and counts as a miss. Each round has 5, 6 or 8 terms, and the term's own name is hidden inside its definition so you can't match by spotting the word. After each round you see what you missed, and you can mark the terms you got on the first try as known. Pick a chapter and Still learning or All cards, just like flip cards. Flip cards are still there: choose Flip cards under Mode."]},
   {v:"1.27 beta 2", date:"Nov 2026", items:[
@@ -37167,8 +37191,8 @@ function xlOriginal(){ // show the page in English again (until the next page)
 const MIC = (function(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const ok = !!SR;
-  const SEL = "#gq, .tfollow input[type=text], #sq, #fq, #tq, #mq, #nbq, #nbtext, [data-blnl], [data-blrefine]";
-  const NO_SEND = "#nbtext, #nbq";
+  const SEL = "#gq, .tfollow input[type=text], #sq, #fq, #tq, #mq, #nbq, #nbtext, #cinote, [data-blnl], [data-blrefine]";
+  const NO_SEND = "#nbtext, #nbq, #cinote";
   let rec = null, cur = null;
   const lang = () => { const p = S.pref.micLang || "app"; return (p === "es" || (p === "app" && LANG_ES)) ? "es-US" : "en-US"; };
   function stop(){ if (rec) { try { rec.stop(); } catch(e) {} } }
@@ -43146,7 +43170,133 @@ const PL = (en, es) => LANG_ES ? es : en;
 const dayKey = (d = new Date()) => { const z = new Date(d); return z.getFullYear() + "-" + String(z.getMonth() + 1).padStart(2, "0") + "-" + String(z.getDate()).padStart(2, "0"); };
 const dayStart = (d = new Date()) => { const z = new Date(d); z.setHours(0, 0, 0, 0); return z.getTime(); };
 const DAY = 864e5;
-S.plan = Object.assign({ch: null, test: "", tests: [], time: "17:30", pop: true, notif: false, upd: true, done: {}, lastPop: "", studied: ""}, S.plan || {});
+S.plan = Object.assign({ch: null, test: "", tests: [], time: "17:30", pop: true, notif: false, upd: true, done: {}, lastPop: "", studied: "", results: [], rev: null, cap: 20, ci: null}, S.plan || {});
+if (!Array.isArray(S.plan.results)) S.plan.results = [];
+// ----- after-test check-in, struggled topics, chapters passed (1.27 beta 4) -----
+const PLAN_CHS = () => MODULES.filter(m => typeof m.n === "number" && m.n >= 1 && m.n <= 21).map(m => m.n);
+function nextCh(ch){ const a = PLAN_CHS(), i = a.indexOf(+ch); return i >= 0 && i < a.length - 1 ? a[i + 1] : null; }
+function chTopics(ch){ return KB.filter(k => String(k.m) === String(ch) && QS.some(q => q.t === k.id)); }
+function topicStats(id){ let n = 0, seen = 0, miss = 0; QS.forEach(q => { if (q.t !== id) return; n++; const a = S.att[q.id]; if (a) { seen++; if (a.last === 0) miss++; } }); return {n, seen, miss}; }
+function topicLesson(id, ch){
+  const L = (typeof LESSONS !== "undefined" && LESSONS[ch]) || [], refs = refsFor(id).filter(r => String(r[0]) === String(ch));
+  for (const r of refs) { const t = String(r[1]).toLowerCase();
+    for (let si = 0; si < L.length; si++) { if (String(L[si].s || "").toLowerCase() === t) return `${ch}-${si}`;
+      const subs = L[si].sub || []; for (let xi = 0; xi < subs.length; xi++) { const h = String(subs[xi].h || "").toLowerCase(); if (h === t || h.startsWith(t + ":") || h.endsWith(": " + t)) return `${ch}-${si}-${xi}`; } } }
+  return null;
+}
+function weakIds(ch, topics, n){
+  const pool = QS.filter(q => String(q.m) === String(ch) && (!topics || !topics.length || topics.includes(q.t)));
+  const missed = shuffle(pool.filter(q => S.att[q.id] && S.att[q.id].last === 0)), other = shuffle(pool.filter(q => !(S.att[q.id] && S.att[q.id].last === 0)));
+  return missed.concat(other).slice(0, n || 15).map(q => q.id);
+}
+function lastResult(ch){ return (S.plan.results || []).filter(r => +r.ch === +ch).sort((a, b) => (b.u || 0) - (a.u || 0))[0] || null; }
+// ----- understand what the student wrote: match free text to topics and lesson sections -----
+const CI_STOP = new Set("struggled struggle struggling trouble troubles confused confusing didn't didnt don't dont understand understood get got know knew really about questions question mixed mix up remember remembering hard harder part parts stuff thing things also some much lot lots which one ones like i'm im was were not very too more need needed work working practice review studying study better bit kind sort whole all any most just still again exam test chapter section".split(" "));
+const CI_SYN = {sound:"audio", sounds:"audio", speakers:"speaker audio", speaker:"audio", headphones:"audio headset", screen:"display monitor", screens:"display monitor", monitors:"monitor display", picture:"display image", jacks:"jack port", jack:"port", plug:"port connector", plugs:"port connector", cable:"cable connector", cables:"cable connector", colors:"color", colours:"color", keyboard:"keyboard input", mouse:"mouse input", fuzzy:"blurry", blurry:"fuzzy", blank:"no image", black:"no image", projector:"projector", driver:"driver device manager", drivers:"driver device manager", calculations:"math calculate formula", calculation:"math calculate formula", calculate:"math formula", math:"calculate formula", formulas:"formula math", formula:"math"};
+function ciTok(text){
+  const out = [];
+  tokens(text).forEach(t => { if (CI_STOP.has(t)) return; let w = t; if (w.length > 4 && /ies$/.test(w)) w = w.slice(0, -3) + "y"; else if (w.length > 4 && /ing$/.test(w)) w = w.slice(0, -3); else if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) w = w.slice(0, -1);
+    out.push(w); if (CI_SYN[t]) CI_SYN[t].split(" ").forEach(x => { if (!out.includes(x)) out.push(x); }); });
+  return out.filter((x, i) => out.indexOf(x) === i);
+}
+const CI_LS = {};
+function ciLessonTexts(ch){
+  if (CI_LS[ch]) return CI_LS[ch];
+  const L = (typeof LESSONS !== "undefined" && LESSONS[ch]) || [], out = [];
+  const flat = b => (Array.isArray(b) ? b : [b]).map(x => typeof x === "string" ? x : x && typeof x === "object" ? Object.values(x).map(flat).join(" ") : "").join(" ");
+  L.forEach((sec, si) => (sec.sub || []).forEach((sub, xi) => { const h = String(sub.h || ""); if (!h || /^introduction$/i.test(h)) return;
+    out.push({loc: `${ch}-${si}-${xi}`, h, hh: norm(h), body: norm(strip(flat(sub.body) + " " + flat(sub.pts || [])))}); }));
+  return CI_LS[ch] = out;
+}
+function ciMatch(note, ch){
+  const clauses = String(note || "").split(/[.;!?\n]+|,|\band\b|\bbut\b|\balso\b|\bplus\b|\by\b|\bpero\b/i).map(x => x.trim()).filter(Boolean);
+  const T = {}, L = {}, texts = ciLessonTexts(ch);
+  clauses.forEach(cl => {
+    const tk = ciTok(cl); if (!tk.length) return; const need = tk.length <= 2 ? 1 : 2;
+    KBTEXT.forEach(x => { let sc = 0, hit = 0; tk.forEach(t => { let h = 0; if (has(x.title, t)) { sc += 6; h = 1; } if (has(x.kw, t)) { sc += 4; h = 1; } if (has(x.body, t)) { sc += 1; h = 1; } hit += h; });
+      if (hit < need || sc < 6) return; if (String(x.k.m) === String(ch)) sc *= 1.6; else if (sc < 14) return; T[x.k.id] = Math.max(T[x.k.id] || 0, sc); });
+    texts.forEach(x => { let sc = 0, hit = 0; tk.forEach(t => { let h = 0; if (has(x.hh, t)) { sc += 6; h = 1; } if (has(x.body, t)) { sc += 1.5; h = 1; } hit += h; });
+      if (hit < need || sc < 6) return; L[x.loc] = Math.max(L[x.loc] || 0, sc); });
+  });
+  const topics = Object.entries(T).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([id]) => id);
+  const secs = Object.entries(L).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([loc]) => loc);
+  return {topics, secs};
+}
+const CI = {off: new Set(), ai: {topics: [], secs: [], tips: ""}, timer: 0};
+function ciSecTitle(loc){ const [c, si, xi] = String(loc).split("-").map(Number), L = (typeof LESSONS !== "undefined" && LESSONS[c]) || []; const sec = L[si], sub = sec && sec.sub && sec.sub[xi]; return sub ? sub.h : sec ? sec.s : ""; }
+function ciRefresh(){
+  const box = document.getElementById("cisug"), ta = document.getElementById("cinote"); if (!box || !ta) return;
+  const ch = testCh(), m = ciMatch(ta.value, ch);
+  const topics = m.topics.concat(CI.ai.topics.filter(id => !m.topics.includes(id))).filter(id => KBMAP[id]);
+  const secs = m.secs.concat(CI.ai.secs.filter(x => !m.secs.includes(x))).filter(x => ciSecTitle(x));
+  const tag = (id, list) => CI.ai[list].includes(id) ? `<span class="tag">${PL("Tutor", "Tutor")}</span>` : "";
+  box.innerHTML = (topics.length || secs.length) ? `<p class="hd">${PL("Here's what I found in what you wrote. Untick anything that doesn't fit.", "Esto es lo que encontré en lo que escribiste. Desmarca lo que no aplique.")}</p><div class="plweak">
+    ${topics.map(id => { const k = KBMAP[id], st = topicStats(id); return `<label><input type="checkbox" name="weak" value="${esc(id)}" ${CI.off.has("t:" + id) ? "" : "checked"} data-cioff="t:${esc(id)}"><span><b>${esc(k.title)}</b>${tag(id, "topics")}${String(k.m) !== String(ch) ? `<span class="tag">${esc(chL(k.m))}</span>` : ""}<small>${PL("Topic: study notes and practice questions", "Tema: notas y preguntas de práctica")}${st.seen ? " · " + PL(`missed ${st.miss} of ${st.seen}`, `fallaste ${st.miss} de ${st.seen}`) : ""}</small></span></label>`; }).join("")}
+    ${secs.map(loc => `<label><input type="checkbox" name="sec" value="${esc(loc)}" ${CI.off.has("s:" + loc) ? "" : "checked"} data-cioff="s:${esc(loc)}"><span><b>${esc(ciSecTitle(loc))}</b>${tag(loc, "secs")}<small>${PL("Lesson section to read again", "Sección de la lección para releer")}</small></span></label>`).join("")}</div>` : (ta.value.trim().length > 12 ? `<p class="hd">${PL("No exact match yet. Try naming the thing itself (for example: RAID levels, audio ports, projector), or pick topics below.", "Aún no hay coincidencias. Nombra el tema (por ejemplo: RAID, puertos de audio, proyector) o elige temas abajo.")}</p>` : "");
+  document.querySelectorAll("#cipick label[data-tid]").forEach(l => { l.hidden = topics.includes(l.dataset.tid); });
+}
+document.addEventListener("input", e => { if (e.target && e.target.id === "cinote") { clearTimeout(CI.timer); CI.timer = setTimeout(ciRefresh, 300); } });
+document.addEventListener("change", e => { const c = e.target.closest && e.target.closest("[data-cioff]"); if (!c) return; const k = c.dataset.cioff; c.checked ? CI.off.delete(k) : CI.off.add(k); });
+async function ciAskTutor(btn){
+  const ta = document.getElementById("cinote"), out = document.getElementById("citips"); if (!ta || !out) return;
+  const note = ta.value.trim(); if (note.length < 4) { ta.focus(); return toast(PL("First write what you need to work on.", "Primero escribe en qué necesitas trabajar.")); }
+  if (!sampleFn) return toast(PL("The tutor isn't available right now. The matches above still work.", "El tutor no está disponible ahora. Las coincidencias de arriba siguen funcionando."));
+  const ch = testCh(), tops = chTopics(ch), secs = ciLessonTexts(ch);
+  const prompt = `A CompTIA A+ student just took the test for ${chL(ch)} (${modTitle(ch)}) of the textbook CompTIA A+ Guide to IT Technical Support, 12th edition. In their own words, this is what they need to work on:\n"""${note.slice(0, 1000)}"""\n\nStudy topics for this chapter (id: title):\n${tops.map(k => k.id + ": " + k.title).join("\n")}\n\nLesson sections for this chapter (code: heading):\n${secs.map(x => x.loc + ": " + x.h).join("\n")}\n\nPick the topics and lesson sections that match what the student wrote: up to 4 topic ids and up to 4 section codes, only from the lists above, most relevant first. Then write "tips": 2 or 3 short, encouraging, practical sentences on what to focus on and how to practice it. Plain language, no markdown.${LANG_ES ? " " + langLine() : ""}\nReturn JSON: {"topics":["id"],"sections":["code"],"tips":"..."}`;
+  btn.disabled = true; const lab = btn.textContent; btn.textContent = PL("Thinking…", "Pensando…");
+  try {
+    const j = sampleFn.json ? await sampleFn.json(prompt) : JSON.parse(((await sampleFn(prompt + "\n\nReply with the JSON object only.")).text.match(/\{[\s\S]*\}/) || ["{}"])[0]);
+    const okT = new Set(tops.map(k => k.id)), okS = new Set(secs.map(x => x.loc));
+    CI.ai = {topics: (j.topics || []).map(String).filter(id => okT.has(id)).slice(0, 4), secs: (j.sections || []).map(String).filter(x => okS.has(x)).slice(0, 4), tips: String(j.tips || "").slice(0, 700)};
+    CI.ai.topics.forEach(id => CI.off.delete("t:" + id)); CI.ai.secs.forEach(x => CI.off.delete("s:" + x));
+    out.textContent = CI.ai.tips; ciRefresh();
+  } catch(e) { toast(aiErr(e)); }
+  finally { btn.disabled = false; btn.textContent = lab; }
+}
+function secTopics(ch, loc){ return chTopics(ch).filter(k => { const l = topicLesson(k.id, ch); return l && (l === loc || l.startsWith(loc + "-") || loc.startsWith(l + "-") || l.split("-").slice(0, 2).join("-") === loc.split("-").slice(0, 2).join("-")); }).map(k => k.id); }
+function checkinHTML(){
+  const p = S.plan, c = testCh();
+  if (!p.ci) return `<div class="plci"><h3>${PL(`How did your ${chL(c)} test go?`, `¿Cómo te fue en el examen del ${chL(c)}?`)}</h3>
+    <p class="muted" style="margin:0">${PL("Tell the app and your plan moves on with you.", "Cuéntale a la app y tu plan avanza contigo.")}</p>
+    <div class="row"><button class="btn primary small" data-pact="ci" data-v="pass">✓ ${PL("I passed", "Aprobé")}</button><button class="btn small" data-pact="ci" data-v="fail">${PL("I didn't pass / I'm retaking it", "No aprobé / lo repito")}</button><button class="btn small ghost" data-pact="ci" data-v="moved">${PL("The test was moved", "Cambiaron la fecha")}</button></div></div>`;
+  const pass = p.ci === "pass", nx = nextCh(c), earlier = pass && !(p.results || []).some(r => r.pass) && +c > 1;
+  const tops = chTopics(c).map(k => { const st = topicStats(k.id), sug = st.miss >= 2 || (st.seen >= 3 && st.miss / st.seen >= 0.34);
+    return `<label data-tid="${esc(k.id)}"><input type="checkbox" name="weak" value="${esc(k.id)}"><span><b>${esc(k.title)}</b>${sug ? `<span class="sug">${PL("Suggested", "Sugerido")}</span>` : ""}<small>${st.seen ? PL(`You've missed ${st.miss} of the ${st.seen} questions you answered here`, `Fallaste ${st.miss} de las ${st.seen} preguntas que respondiste aquí`) : PL("Not practiced yet", "Aún sin practicar")}</small></span></label>`; }).join("");
+  return `<div class="plci"><h3>${pass ? PL(`Nice work on ${chL(c)}! 🎉`, `¡Bien hecho en el ${chL(c)}! 🎉`) : PL(`Let's get ready for the ${chL(c)} retake`, `Preparémonos para repetir el ${chL(c)}`)}</h3>
+    <form data-ciform>
+      <label for="cinote" style="display:grid;gap:4px"><span>${PL("What do you need to work on? Type it, or tap 🎤 and say it in your own words", "¿En qué necesitas trabajar? Escríbelo o toca 🎤 y dilo con tus palabras")}</span></label>
+      <textarea id="cinote" name="note" maxlength="1000" placeholder="${PL("For example: I kept mixing up the audio jack colors, and I didn't get the questions about projectors shutting off", "Por ejemplo: confundí los colores de los conectores de audio y no entendí lo de los proyectores")}"></textarea>
+      <div id="cisug" class="plsug" aria-live="polite"></div>
+      ${sampleFn ? `<div class="row"><button type="button" class="btn small" data-pact="ciai">✨ ${PL("Ask the tutor to sort this out", "Pídele al tutor que lo organice")}</button></div>` : ""}
+      <div id="citips" class="pltips" aria-live="polite"></div>
+      <fieldset><legend>${PL("Or tick what applies (topics where you've missed questions are marked Suggested)", "O marca lo que aplique (los temas donde fallaste preguntas dicen Sugerido)")}</legend><div class="plweak" id="cipick">${tops || `<p class="muted">${PL("No topics for this chapter yet.", "Aún no hay temas para este capítulo.")}</p>`}</div></fieldset>
+      <label style="display:grid;gap:4px"><span>${PL("Your score, in % (optional)", "Tu nota, en % (opcional)")}</span><input type="number" name="score" min="0" max="100" step="1" inputmode="numeric" style="width:7em"></label>
+      ${pass ? `<div class="two"><label><span>${PL("Next chapter", "Siguiente capítulo")}</span><select name="next">${chOptions(nx || c)}</select></label><label><span>${PL("Its test date (optional)", "Fecha de su examen (opcional)")}</span><input type="date" name="ntest"></label></div>
+        ${earlier ? `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="earlier" checked><span style="font-weight:400">${PL(`Also mark Chapters 1–${+c - 1} as passed`, `Marcar también los capítulos 1–${+c - 1} como aprobados`)}</span></label>` : ""}
+        <div class="row"><button class="btn primary small" type="submit" value="review">${PL("Save and review what I struggled with first", "Guardar y repasar primero lo difícil")}</button><button class="btn small" type="submit" value="go">${PL(`Save and start ${nx ? chL(nx) : "the next chapter"}`, `Guardar y empezar ${nx ? "el " + chL(nx) : "el siguiente capítulo"}`)}</button><button class="btn small ghost" type="button" data-pact="ci" data-v="">${PL("Back", "Atrás")}</button></div>`
+      : `<label style="display:grid;gap:4px"><span>${PL("Retake date (optional)", "Fecha para repetirlo (opcional)")}</span><input type="date" name="ntest" style="width:12em"></label>
+        <div class="row"><button class="btn primary small" type="submit" value="retake">${PL("Save and plan my retake", "Guardar y planear el repaso")}</button><button class="btn small ghost" type="button" data-pact="ci" data-v="">${PL("Back", "Atrás")}</button></div>`}
+    </form></div>`;
+}
+function revTopics(r){ const t = new Set(r.topics || r.weak || []); (r.secs || []).forEach(loc => secTopics(r.ch, loc).forEach(id => t.add(id))); return [...t]; }
+function revSteps(add){
+  const r = S.plan.rev; if (!r) return;
+  const ts = (r.topics || []).map(id => KBMAP[id]).filter(Boolean), sl = (r.secs || []).filter(x => ciSecTitle(x));
+  sl.forEach(loc => add("rs-" + loc, PL(`Read again: ${ciSecTitle(loc)}`, `Relee: ${ciSecTitle(loc)}`), `data-go="lessons" data-arg="${loc}"`, PL(`${chL(r.ch)} lesson section`, `Sección de la lección del ${chL(r.ch)}`)));
+  ts.forEach(k => { const loc = topicLesson(k.id, r.ch); if (loc && sl.includes(loc)) return;
+    add("rv-" + k.id, PL(`Go over: ${k.title}`, `Repasa: ${k.title}`), loc ? `data-go="lessons" data-arg="${loc}"` : `data-go="study" data-arg="${esc(k.title)}"`, loc ? PL(`Opens the ${chL(r.ch)} lesson section that teaches it`, `Abre la sección de la lección del ${chL(r.ch)} que lo explica`) : PL("Opens the study notes on it", "Abre las notas de estudio")); });
+  if (!ts.length && !sl.length) add("rv-ch", PL(`Go over ${chL(r.ch)}: the chapter's key points`, `Repasa el ${chL(r.ch)}: puntos clave`), `data-act="chreview" data-ch="${r.ch}"`, PL("Use your note above as a guide", "Usa tu nota como guía"));
+  const n = weakIds(r.ch, revTopics(r), 15).length;
+  if (n) add("rv-quiz", PL(`Quiz on what you struggled with: ${n} questions`, `Quiz de lo que te costó: ${n} preguntas`), `data-pact="weakq" data-ch="${r.ch}"`, PL("Questions you missed come first", "Primero las que fallaste"));
+}
+function passedHTML(){
+  const best = {}; (S.plan.results || []).filter(x => x.pass).forEach(x => { if (!best[x.ch] || (x.u || 0) > (best[x.ch].u || 0)) best[x.ch] = x; });
+  const list = Object.values(best).sort((a, b) => a.ch - b.ch); if (!list.length) return "";
+  return `<div class="plpass"><span class="eyebrow">${PL("Chapters passed", "Capítulos aprobados")}</span><div class="row">${list.map(x => {
+    const w = (x.weak || []).map(id => (KBMAP[id] || {}).title).filter(Boolean), lab = `✓ ${PL("Ch", "Cap.")} ${x.ch}${x.score != null ? ` · ${x.score}%` : ""}`;
+    const tip = [x.date ? new Date(x.date + "T12:00:00").toLocaleDateString(LANG_ES ? "es-MX" : "en-US") : "", w.length ? PL("Struggled with: ", "Le costó: ") + w.join(", ") : "", x.note ? PL("Note: ", "Nota: ") + x.note : ""].filter(Boolean).join(" · ");
+    return w.length || (x.secs || []).length || x.note ? `<button type="button" class="plchip" data-pact="weakq" data-ch="${x.ch}" title="${esc(tip + " · " + PL("Tap to quiz yourself on it again", "Toca para repasarlo"))}">${lab} ↻</button>` : `<span class="plchip"${tip ? ` title="${esc(tip)}"` : ""}>${lab}</span>`; }).join("")}</div></div>`;
+}
 // spaced review: each answered question gets a box; right answers wait longer, wrong ones come back tomorrow
 const SRS_DAYS = [1, 2, 4, 7, 15, 30];
 function srsAfter(a, ok){
@@ -43170,6 +43320,12 @@ function popPool(ch, n){
 function planSteps(){
   const ch = S.plan.ch; if (!ch) return [];
   const d = daysLeft(), tc = (d != null && d >= 0) ? testCh() : ch, steps = [];
+  const cap = [10, 20, 30].includes(+S.plan.cap) ? +S.plan.cap : 20, ndc = dueQs(tc).length;
+  const queue = () => { if (ndc) steps.push({id: "due", label: PL(`Review queue: ${Math.min(cap, ndc)} ${chL(tc)} question${Math.min(cap, ndc) === 1 ? "" : "s"}`, `Repaso: ${Math.min(cap, ndc)} pregunta${Math.min(cap, ndc) === 1 ? "" : "s"} del ${chL(tc)}`), attrs: `data-pact="due" data-ch="${tc}"`,
+    sub: ndc > cap ? PL(`${ndc} are due in this chapter; the rest come back tomorrow. Missed ones first.`, `Hay ${ndc} pendientes en este capítulo; las demás vuelven mañana.`) : PL("Questions come back after 1, 2, 4, 7, 15 and 30 days, sooner if you miss them", "Las preguntas vuelven después de 1, 2, 4, 7, 15 y 30 días, antes si las fallas")}); };
+  if (d != null && d < 0) { queue(); return steps; } // the check-in card takes over until you say how the test went
+  if (S.plan.rev && !S.plan.rev.retake) { revSteps((id, label, attrs, sub) => steps.push({id, label, attrs, sub})); queue(); return steps; }
+  if (S.plan.rev && S.plan.rev.retake) revSteps((id, label, attrs, sub) => steps.push({id, label, attrs, sub}));
   const nq = chQs(tc).length, nd = dueQs(tc).length, ndAll = dueQs().length, missed = chQs(tc).filter(q => S.att[q.id] && S.att[q.id].last === 0).length;
   const secs = lessonSecs(tc), hasX = typeof EXPLAINERS !== "undefined" && EXPLAINERS[tc], tool = toolLoc(tc), hasFlash = FLASH[tc] && FLASH[tc].length;
   const add = (id, label, attrs, sub) => steps.push({id, label, attrs, sub});
@@ -43203,7 +43359,7 @@ function planSteps(){
     add("pop", PL(`Pop quiz: 5 ${chL(tc)} questions`, `Quiz sorpresa: 5 preguntas del ${chL(tc)}`), `data-pact="quiz" data-ch="${tc}" data-n="5"`);
     if (hasFlash) add("fc", PL("Flashcards: 10 minutes", "Tarjetas: 10 minutos"), `data-go="flash" data-arg="${tc}"`);
   }
-  if (ndAll) add("due", PL(`Review queue: ${ndAll} question${ndAll === 1 ? "" : "s"} due today`, `Repaso: ${ndAll} pregunta${ndAll === 1 ? "" : "s"} para hoy`), `data-pact="due"`, PL("Questions come back after 1, 2, 4, 7, 15 and 30 days, sooner if you miss them", "Las preguntas vuelven después de 1, 2, 4, 7, 15 y 30 días, antes si las fallas"));
+  queue();
   return steps;
 }
 function countdownText(){
@@ -43219,6 +43375,7 @@ function planFormHTML(){
   return `<form class="plform" data-plform>
     <label><span>${PL("Chapter we're on in class", "Capítulo que vemos en clase")}</span><select name="ch" required><option value="">${PL("Choose…", "Elige…")}</option>${chOptions(p.ch)}</select></label>
     <label><span>${PL("Next test date (optional)", "Fecha del próximo examen (opcional)")}</span><input type="date" name="test" value="${esc(p.test || "")}"></label>
+    <label><span>${PL("Review questions per day", "Preguntas de repaso por día")}</span><select name="cap">${[10, 20, 30].map(n => `<option value="${n}" ${(+p.cap || 20) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
     <label><span>${PL("Test covers", "El examen cubre")}</span><select name="testCh"><option value="">${PL("Same chapter", "El mismo capítulo")}</option>${chOptions(p.testCh)}</select></label>
     <div class="row"><button class="btn primary small" type="submit">${PL("Save my plan", "Guardar mi plan")}</button>${p.ch ? `<button class="btn ghost small" type="button" data-pact="planclose">${PL("Cancel", "Cancelar")}</button>` : ""}</div></form>`;
 }
@@ -43230,11 +43387,14 @@ function planPanelHTML(){
   return `<section class="panel plan" id="planpanel">
     <div class="spread"><div><span class="eyebrow">${PL("My class plan", "Mi plan de clase")} · ${esc(chL(p.ch))}: ${esc(modTitle(p.ch))}</span><h2>${PL("Today's plan", "Plan de hoy")}</h2></div>
       <div class="row"><button class="btn small ghost" data-pact="planedit">✎ ${PL("Change", "Cambiar")}</button><button class="btn small ghost" data-pact="remind">🔔 ${PL("Reminders", "Recordatorios")}</button></div></div>
-    ${d != null ? `<div class="plcount${d === 0 ? " today" : d <= 2 && d >= 0 ? " soon" : ""}"><b>${esc(countdownText())}</b>${d >= 0 ? `<span class="mono">${new Date(p.test + "T12:00:00").toLocaleDateString(LANG_ES ? "es-MX" : "en-US", {weekday: "long", month: "short", day: "numeric"})}</span>` : ""}</div>` : ""}
+    ${d != null && d < 0 ? checkinHTML() : ""}
+    ${S.plan.rev && !(d != null && d < 0) ? `<div class="plrev"><b>${S.plan.rev.retake ? PL(`Getting ready for the ${chL(S.plan.rev.ch)} retake`, `Preparando el ${chL(S.plan.rev.ch)} otra vez`) : PL(`Reviewing ${chL(S.plan.rev.ch)} before ${chL(p.ch)}`, `Repasando el ${chL(S.plan.rev.ch)} antes del ${chL(p.ch)}`)}</b>${S.plan.rev.note ? `<span>${PL("Your note:", "Tu nota:")} <q>${esc(S.plan.rev.note)}</q></span>` : ""}${S.plan.rev.tips ? `<span>✨ ${esc(S.plan.rev.tips)}</span>` : ""}
+      <div class="row"><button class="btn small ${S.plan.rev.retake ? "ghost" : "primary"}" data-pact="revdone">${S.plan.rev.retake ? PL("I'm done reviewing these", "Ya terminé este repaso") : PL(`Done reviewing: start ${chL(p.ch)}`, `Terminé: empezar el ${chL(p.ch)}`)}</button></div></div>` : ""}
+    ${d != null && d >= 0 ? `<div class="plcount${d === 0 ? " today" : d <= 2 && d >= 0 ? " soon" : ""}"><b>${esc(countdownText())}</b>${d >= 0 ? `<span class="mono">${new Date(p.test + "T12:00:00").toLocaleDateString(LANG_ES ? "es-MX" : "en-US", {weekday: "long", month: "short", day: "numeric"})}</span>` : ""}</div>` : ""}
     <ol class="plsteps">${steps.map(s => `<li class="${done[s.id] ? "done" : ""}"><label class="plchk"><input type="checkbox" data-pstep="${esc(s.id)}" ${done[s.id] ? "checked" : ""} aria-label="${PL("Mark done", "Marcar como hecho")}"></label>
       <button type="button" class="plgo" ${s.attrs}><b>${esc(s.label)}</b>${s.sub ? `<small>${esc(s.sub)}</small>` : ""}</button></li>`).join("")}</ol>
     <div class="spread"><span class="muted" style="font-size:.88rem">${nDone}/${steps.length} ${PL("done today", "hechos hoy")}${nDone === steps.length && steps.length ? " · 🎉" : ""}</span>
-      <button class="btn small teal" data-pact="quiz" data-ch="${d != null && d >= 0 ? testCh() : p.ch}" data-n="5">⚡ ${PL("Pop quiz now", "Quiz sorpresa ahora")}</button></div></section>`;
+      <button class="btn small teal" data-pact="quiz" data-ch="${d != null && d >= 0 ? testCh() : p.ch}" data-n="5">⚡ ${PL("Pop quiz now", "Quiz sorpresa ahora")}</button></div>${passedHTML()}</section>`;
 }
 function rerenderPlan(){ const el = document.getElementById("planpanel"); if (el) el.outerHTML = planPanelHTML(); else if (route === "home") go("home", null, true); }
 // ----- reminders: calendar (dependable) + phone notifications (best effort)
@@ -43345,10 +43505,16 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-pact]"); if (!b) return;
   const k = b.dataset.pact, ch = b.dataset.ch;
   if (k === "quiz") return startPlanQuiz(ch, +b.dataset.n || 5);
-  if (k === "due") { const ids = shuffle(dueQs()).slice(0, 30).map(q => q.id); if (!ids.length) return toast(PL("Nothing due. Nice!", "Nada pendiente. ¡Bien!")); closeModal(); return startQuick(ids, PL("Review queue", "Repaso")); }
+  if (k === "due") { const cap = [10, 20, 30].includes(+S.plan.cap) ? +S.plan.cap : 20, list = dueQs(ch || null);
+    const ids = shuffle(list.filter(q => S.att[q.id].last === 0)).concat(shuffle(list.filter(q => S.att[q.id].last !== 0)).sort((a, b) => srsDue(S.att[a.id]) - srsDue(S.att[b.id]))).slice(0, cap).map(q => q.id); if (!ids.length) return toast(PL("Nothing due. Nice!", "Nada pendiente. ¡Bien!")); closeModal(); return startQuick(ids, PL("Review queue", "Repaso")); }
   if (k === "missed") { closeModal(); return startQuick(shuffle(chQs(ch).filter(q => S.att[q.id] && S.att[q.id].last === 0)).map(q => q.id), PL("Missed", "Falladas")); }
   if (k === "tc") { closeModal(); return startQuick(shuffle(TCQS.filter(q => String(q.m) === String(ch))).map(q => q.id), PL("Thinking Critically", "Pensamiento crítico")); }
   if (k === "planedit") { S.plan.editing = true; return rerenderPlan(); }
+  if (k === "ciai") return ciAskTutor(b);
+  if (k === "ci") { const v = b.dataset.v; CI.off = new Set(); CI.ai = {topics: [], secs: [], tips: ""}; if (v === "moved") { S.plan.ci = null; S.plan.editing = true; } else S.plan.ci = v || null; save(); rerenderPlan(); const el = document.getElementById("planpanel"); if (el && v) el.scrollIntoView({block: "start", behavior: "smooth"}); return; }
+  if (k === "weakq") { const r = S.plan.rev && String(S.plan.rev.ch) === String(ch) ? S.plan.rev : lastResult(ch); const ids = weakIds(ch, r ? revTopics(r) : [], 15);
+    if (!ids.length) return toast(PL("No questions for those topics yet.", "Aún no hay preguntas de esos temas.")); closeModal(); return startQuick(ids, PL(`${chL(ch)}: what I struggled with`, `${chL(ch)}: lo que me costó`)); }
+  if (k === "revdone") { const r = S.plan.rev; S.plan.rev = null; save(); swPost(); toast(r && r.retake ? PL("Review done. Keep going!", "Repaso terminado. ¡Sigue así!") : PL(`On to ${chL(S.plan.ch)}!`, `¡Vamos con el ${chL(S.plan.ch)}!`)); return rerenderPlan(); }
   if (k === "planclose") { S.plan.editing = false; return rerenderPlan(); }
   if (k === "remind") return openReminders();
   if (k === "ics") return icsDownload();
@@ -43369,10 +43535,31 @@ document.addEventListener("change", e => {
   const cb = e.target.closest && e.target.closest("[data-pstep]"); if (cb) { planMark(cb.dataset.pstep, cb.checked); const li = cb.closest("li"); if (li) li.classList.toggle("done", cb.checked); return; }
 });
 document.addEventListener("submit", e => {
+  const f = e.target.closest && e.target.closest("[data-ciform]"); if (!f) return; e.preventDefault();
+  const p = S.plan, fd = new FormData(f), c = +testCh(), pass = p.ci === "pass", how = e.submitter ? e.submitter.value : (pass ? "go" : "retake");
+  const weak = [...new Set(fd.getAll("weak").map(String))], secs = [...new Set(fd.getAll("sec").map(String))], tips = CI.ai.tips || "", note = String(fd.get("note") || "").trim().slice(0, 1000), sc = String(fd.get("score") || "").trim();
+  const score = sc === "" || isNaN(+sc) ? null : Math.max(0, Math.min(100, Math.round(+sc)));
+  const rec = {ch: c, date: p.test || dayKey(), pass, score, weak, secs, note, tips, u: Date.now()};
+  p.results = (p.results || []).filter(r => !(+r.ch === c && r.date === rec.date)); p.results.push(rec);
+  if (pass) {
+    if (fd.get("earlier")) PLAN_CHS().filter(n => n < c).forEach(n => { if (!p.results.some(r => +r.ch === n && r.pass)) p.results.push({ch: n, date: "", pass: true, score: null, weak: [], note: "", u: Date.now() - 1}); });
+    const nx = +fd.get("next") || nextCh(c) || c;
+    p.ch = nx; p.test = String(fd.get("ntest") || ""); p.testCh = null;
+    p.rev = how === "review" ? {ch: c, topics: weak, secs, note, tips, from: dayKey()} : null;
+    p.read = p.read || {}; if (p.rdStart) delete p.rdStart[nx];
+  } else {
+    p.ch = c; p.test = String(fd.get("ntest") || ""); p.testCh = null;
+    p.rev = weak.length || secs.length || note ? {ch: c, topics: weak, secs, note, tips, from: dayKey(), retake: 1} : null;
+  }
+  p.ci = null; save(); swPost();
+  toast(pass ? (p.rev ? PL("Saved. Review first, then the next chapter.", "Guardado. Primero el repaso y luego el siguiente capítulo.") : PL(`Saved. On to ${chL(p.ch)}!`, `Guardado. ¡Vamos con el ${chL(p.ch)}!`)) : PL("Saved. Your plan is set for the retake.", "Guardado. Tu plan está listo para repetirlo."));
+  rerenderPlan();
+});
+document.addEventListener("submit", e => {
   const f = e.target.closest && e.target.closest("[data-plform]"); if (!f) return; e.preventDefault();
   const fd = new FormData(f), ch = +fd.get("ch"); if (!ch) return toast(PL("Choose a chapter.", "Elige un capítulo."));
   if (S.plan.ch !== ch) { S.plan.read = S.plan.read || {}; }
-  S.plan.ch = ch; S.plan.test = fd.get("test") || ""; S.plan.testCh = +fd.get("testCh") || null; S.plan.editing = false; save(); swPost();
+  S.plan.ch = ch; S.plan.test = fd.get("test") || ""; S.plan.testCh = +fd.get("testCh") || null; S.plan.cap = +fd.get("cap") || 20; S.plan.editing = false; S.plan.ci = null; save(); swPost();
   toast(PL("Plan saved.", "Plan guardado.")); rerenderPlan();
 });
 if (navigator.serviceWorker) {
