@@ -1,8 +1,9 @@
 // A+ Study Bench service worker: offline app shell, offline photos, update and daily-study notifications.
-const VERSION = "aplus-v68";
-const APP_VER = "1.27 beta 2";
+const VERSION = "aplus-v69";
+const APP_VER = "1.27 beta 6";
 const SHELL = "aplus-shell-" + VERSION;
 const PHOTOS = "aplus-photos-v1";
+const COMICS = "aplus-comics-v1"; // comic recaps: kept across app updates, refreshed in the background
 const META = "aplus-meta";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
@@ -33,6 +34,11 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     if (url.pathname.endsWith("/version.json")) return; // always from the network
+    if (url.pathname.includes("/img/comics/")) {
+      // show the saved copy right away (works offline), and fetch a fresh copy in the background in case the comic was replaced
+      e.respondWith(caches.open(COMICS).then(c => c.match(req).then(r => { const net = fetch(req).then(n => { if (n.ok) c.put(req, n.clone()); return n; }); if (r) { e.waitUntil(net.catch(() => {})); return r; } return net; })));
+      return;
+    }
     if (req.mode === "navigate") {
       // network first so updates arrive; the cached copy works offline
       e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put("./index.html", cp)); return r; }).catch(() => caches.match("./index.html").then(r => r || caches.match("./"))));
