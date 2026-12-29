@@ -1,6 +1,6 @@
 // A+ Study Bench service worker: offline app shell, offline photos, update and daily-study notifications.
-const VERSION = "aplus-v69";
-const APP_VER = "1.27 beta 6";
+const VERSION = "aplus-v70";
+const APP_VER = "1.27 beta 7";
 const SHELL = "aplus-shell-" + VERSION;
 const PHOTOS = "aplus-photos-v1";
 const COMICS = "aplus-comics-v1"; // comic recaps: kept across app updates, refreshed in the background
@@ -40,8 +40,11 @@ self.addEventListener("fetch", e => {
       return;
     }
     if (req.mode === "navigate") {
+      // only the app's own page is handled here; any other file opened directly loads normally from the network
+      const home = new URL(self.registration.scope).pathname;
+      if (url.pathname !== home && url.pathname !== home + "index.html") return;
       // network first so updates arrive; the cached copy works offline
-      e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put("./index.html", cp)); return r; }).catch(() => caches.match("./index.html").then(r => r || caches.match("./"))));
+      e.respondWith(fetch(req).then(r => { if (r.ok && (r.headers.get("content-type") || "").includes("text/html")) { const cp = r.clone(); caches.open(SHELL).then(c => c.put("./index.html", cp)); } return r; }).catch(() => caches.match("./index.html").then(r => r || caches.match("./"))));
       return;
     }
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(n => { if (n.ok) { const cp = n.clone(); caches.open(SHELL).then(c => c.put(req, cp)); } return n; })));
