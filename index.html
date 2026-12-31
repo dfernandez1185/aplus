@@ -980,8 +980,11 @@ button.plchip{cursor:pointer}button.plchip:hover{filter:brightness(1.05);text-de
 
 <script>
 // App version and update history (newest first). Bump APP_VERSION and add an entry for every release.
-const APP_VERSION = "1.27 beta 7";
+const APP_VERSION = "1.27 beta 8";
 const CHANGELOG = [
+  {v:"1.27 beta 8", date:"Dec 2026", items:[
+    "All the comics are in: every chapter and every section, Chapters 1 to 21, with a few drawings fixed along the way.",
+    "Chapter 9 lessons: the airplane in the airplane mode diagram is redrawn so it looks like an actual airplane."]},
   {v:"1.27 beta 7", date:"Dec 2026", items:[
     "All 21 chapter comics are in, plus comics for Chapter 7's sections. The app is now ready for a comic at the top of every section of every chapter (79 more), and they'll appear as they're added.",
     "Save all comics for offline: in Chapter lessons, under the chapter's comic, tap Save all comics now to download every comic in one go. Handy before you study on a network that blocks the site or has no signal: comics you've saved show up even offline. Comics also save on their own the first time you see them.",
@@ -6604,7 +6607,7 @@ EXPLAINERS[9] = (() => {
       B(2, R(330, 20, 290, 160, {c: "xblk", rx: 10}) + T(475, 44, "Near-field sharing (BT + Wi-Fi)", {a: "middle", fs: 13, w: 700}) +
         TL(475, 70, ["AirDrop (Apple only, ≈ 30 ft):", "off · contacts only · everyone 10 min", "Quick Share (Android, ≈ 16 ft):", "Settings → Google → All services", "manage these for privacy"], {a: "middle", fs: 11, lh: 18})) +
       B(3, R(20, 196, 600, 130, {c: "xcard", rx: 10}) + T(320, 222, "Airplane mode", {a: "middle", fs: 15, w: 700}) +
-        `<path d="M70 268 l40 -10 l20 -30 l8 0 l-8 30 l30 -6 l8 -12 l6 0 l-4 16 l4 16 l-6 0 l-8 -12 l-30 -6 l8 30 l-8 0 l-20 -30 z" fill="#3b82f6"/>` +
+        `<g fill="#3b82f6"><path d="M66 263 L158 263 Q178 268 158 273 L66 273 Q60 268 66 263 Z"/><path d="M132 263 L104 222 L116 222 L150 263 Z"/><path d="M132 273 L104 314 L116 314 L150 273 Z"/><path d="M76 263 L62 242 L70 242 L88 263 Z"/><path d="M76 273 L62 294 L70 294 L88 273 Z"/></g>` +
         TL(380, 254, ["turns off the transmitting radios;", "GPS (receive only) and NFC (tiny range) may stay on;", "you can turn Wi-Fi or Bluetooth back on manually"], {a: "middle", fs: 12, lh: 19})),
       "Contactless payment with NFC and 2FA, AirDrop and Quick Share, and airplane mode"),
       beats: [
